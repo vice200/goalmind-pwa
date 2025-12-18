@@ -1,0 +1,53 @@
+﻿<!doctype html>
+<html lang="hr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#020617" />
+  <title>GOALMIND PRO</title>
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./icons/icon-192.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">⚡ GOALMIND PRO</div>
+    <div class="actions">
+      <a class="btn" target="_blank" rel="noreferrer"
+         href="https://goalmind-pro-arb6ablcwblkccfdsbtenq.streamlit.app/?embed=true">
+        Otvori u browseru
+      </a>
+      <button class="btn secondary" id="reloadBtn">Reload</button>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="hint">
+      Ako embed ne radi (neke platforme blokiraju iframe), klikni “Otvori u browseru”.
+    </div>
+
+    <iframe
+      id="gmFrame"
+      class="frame"
+      title="GOALMIND PRO"
+      src="https://goalmind-pro-arb6ablcwblkccfdsbtenq.streamlit.app/?embed=true"
+      allow="clipboard-read; clipboard-write"
+      referrerpolicy="no-referrer"
+    ></iframe>
+  </main>
+
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(console.error);
+      });
+    }
+
+    document.getElementById("reloadBtn").addEventListener("click", () => {
+      const f = document.getElementById("gmFrame");
+      f.src = f.src;
+    });
+  </script>
+</body>
+</html>
